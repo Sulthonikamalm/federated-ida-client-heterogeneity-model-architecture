@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this code or the experiment results, please cite the conference paper."
+title: "Federated Learning with Effects of Client Heterogeneity and Model Architecture for Iron-Deficiency Anemia Screening"
+type: software
+authors:
+  - given-names: Sulthonika Mahfudz
+    family-names: Al Mujahidin
+  - given-names: Yohanes
+    family-names: Setiawan
+  - given-names: Philip Tobianto
+    family-names: Daely
+repository-code: "https://github.com/Sulthonikamalm/federated-ida-client-heterogeneity-model-architecture"
+keywords:
+  - federated learning
+  - iron-deficiency anemia
+  - client heterogeneity
+  - model architecture
+  - screening
+preferred-citation:
+  type: conference-paper
+  title: "Federated Learning with Effects of Client Heterogeneity and Model Architecture for Iron-Deficiency Anemia Screening"
+  authors:
+    - given-names: Sulthonika Mahfudz
+      family-names: Al Mujahidin
+    - given-names: Yohanes
+      family-names: Setiawan
+    - given-names: Philip Tobianto
+      family-names: Daely
+  conference:
+    name: "2026 3rd Beyond Technology Summit on Informatics International Conference (BTS-I2C)"
+    city: Jember
+    country: ID
+    date-start: "2026-12-19"
+    date-end: "2026-12-19"
+  year: 2026
+  month: 12
+  notes: "Conference presentation. EDAS paper 1571382057."

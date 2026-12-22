@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="490" viewBox="0 0 1080 490" role="img" aria-labelledby="title description">
+  <title id="title">One round of federated training</title>
+  <desc id="description">A server sends the same model to three simulated clients. Each client trains on local records and returns its model update. The server combines the updates. Participant records stay with their assigned client.</desc>
+  <defs>
+    <marker id="down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#3d69bf"/></marker>
+    <marker id="up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#0e7669"/></marker>
+  </defs>
+  <style>
+    text {font-family:system-ui,Segoe UI,Arial,sans-serif;fill:#162a48}
+    .secondary {fill:#405775;font-size:19px}
+    .label {font-size:23px;font-weight:700}
+    .step {font-size:19px;font-weight:650}
+    .send {fill:none;stroke:#3d69bf;stroke-width:3;marker-end:url(#down)}
+    .back {fill:none;stroke:#0e7669;stroke-width:3;marker-end:url(#up)}
+    @media (prefers-reduced-motion: reduce) {.packet {display:none}}
+  </style>
+  <rect width="1080" height="490" rx="24" fill="#f5f8fe"/>
+  <rect x="1" y="1" width="1078" height="488" rx="23" fill="none" stroke="#cad8ea" stroke-width="2"/>
+  <text x="34" y="57" font-size="32" font-weight="750">One round of federated training</text>
+  <rect x="337" y="87" width="406" height="85" rx="14" fill="#e1ebff" stroke="#adc4ed"/>
+  <text x="540" y="122" class="label" text-anchor="middle">Federated server</text>
+  <text x="540" y="151" class="secondary" text-anchor="middle">Combine updates and start the next round</text>
+  <path class="send" d="M372 172 V206 H161 V281"/>
+  <path class="send" d="M511 172 V281"/>
+  <path class="send" d="M640 172 V246 H859 V281"/>
+  <path class="back" d="M218 281 V232 H427 V172"/>
+  <path class="back" d="M568 281 V172"/>
+  <path class="back" d="M916 281 V232 H704 V172"/>
+  <circle class="packet" visibility="hidden" cx="0" cy="0" r="6" fill="#214e9c" stroke="#fff" stroke-width="2">
+    <set attributeName="visibility" to="visible" dur="1.4s"/>
+    <animateMotion dur="1.4s" path="M372 172 V206 H161 V281"/>
+  </circle>
+  <circle class="packet" visibility="hidden" cx="0" cy="0" r="6" fill="#214e9c" stroke="#fff" stroke-width="2">
+    <set attributeName="visibility" to="visible" dur="1.4s"/>
+    <animateMotion dur="1.4s" path="M511 172 V281"/>
+  </circle>
+  <circle class="packet" visibility="hidden" cx="0" cy="0" r="6" fill="#214e9c" stroke="#fff" stroke-width="2">
+    <set attributeName="visibility" to="visible" dur="1.4s"/>
+    <animateMotion dur="1.4s" path="M640 172 V246 H859 V281"/>
+  </circle>
+  <circle class="packet" visibility="hidden" cx="0" cy="0" r="6" fill="#096254" stroke="#fff" stroke-width="2">
+    <set attributeName="visibility" to="visible" begin="2.8s" dur="1.4s"/>
+    <animateMotion begin="2.8s" dur="1.4s" path="M218 281 V232 H427 V172"/>
+  </circle>
+  <circle class="packet" visibility="hidden" cx="0" cy="0" r="6" fill="#096254" stroke="#fff" stroke-width="2">
+    <set attributeName="visibility" to="visible" begin="2.8s" dur="1.4s"/>
+    <animateMotion begin="2.8s" dur="1.4s" path="M568 281 V172"/>
+  </circle>
+  <circle class="packet" visibility="hidden" cx="0" cy="0" r="6" fill="#096254" stroke="#fff" stroke-width="2">
+    <set attributeName="visibility" to="visible" begin="2.8s" dur="1.4s"/>
+    <animateMotion begin="2.8s" dur="1.4s" path="M916 281 V232 H704 V172"/>
+  </circle>
+  <g text-anchor="middle">
+    <rect x="34" y="283" width="312" height="110" rx="14" fill="#fff" stroke="#c0d0e4"/>
+    <rect x="384" y="283" width="312" height="110" rx="14" fill="#fff" stroke="#c0d0e4"/>
+    <rect x="734" y="283" width="312" height="110" rx="14" fill="#fff" stroke="#c0d0e4"/>
+    <text x="190" y="326" class="label">Client 1</text>
+    <text x="540" y="326" class="label">Client 2</text>
+    <text x="890" y="326" class="label">Client 3</text>
+    <text x="190" y="360" class="secondary">2 local epochs</text>
+    <text x="540" y="360" class="secondary">2 local epochs</text>
+    <text x="890" y="360" class="secondary">2 local epochs</text>
+  </g>
+  <text x="34" y="436" class="step" style="fill:#23529e">1. Send the shared model</text>
+  <text x="384" y="436" class="step">2. Train on local records</text>
+  <text x="734" y="436" class="step" style="fill:#096254">3. Return model updates</text>
+  <text x="34" y="468" class="secondary">Three simulated clients. The server combines model updates.</text>
+</svg>
