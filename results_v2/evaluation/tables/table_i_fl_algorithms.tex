@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\caption{Federated learning algorithm configuration. Objectives and aggregation match the frozen V2 implementation.}
+\label{tab:table_i_fl_algorithms}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+algorithm & aggregation\_mechanism & local\_training\_objective & special\_parameter & update\_normalization & weighting\_policy & implementation\_details \\
+\midrule
+FedAvg & w\_next=sum((n\_k/1260)*w\_k), float64 accumulation -> float32 & BCEWithLogitsLoss(pos\_weight=17), mean over batch examples & none & none & original participant count n\_k/1260 & 03\_Federated\_Training\_V2.ipynb section 6; identical functions in results\_v2/code/training\_v2.py \\
+FedProx & w\_next=sum((n\_k/1260)*w\_k), float64 accumulation -> float32 & BCEWithLogitsLoss(pos\_weight=17), mean over batch examples + (mu/2)*sum\_parameter\_and\_bias((w-w\_global\_detached)\textasciicircum 2) & mu=0.01 & none & original participant count n\_k/1260 & 03\_Federated\_Training\_V2.ipynb section 6; identical functions in results\_v2/code/training\_v2.py \\
+FedNova & tau\_eff=sum(p\_k*tau\_k); w\_next=w-tau\_eff*sum(p\_k*(w-w\_k)/tau\_k) & BCEWithLogitsLoss(pos\_weight=17), mean over batch examples & none & actual tau\_k=2*ceil(n\_k/32); partial batch kept; no extra server LR & original participant count n\_k/1260 & 03\_Federated\_Training\_V2.ipynb section 6; identical functions in results\_v2/code/training\_v2.py \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

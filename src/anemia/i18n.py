@@ -1,0 +1,172 @@
+"""Deterministic labels for paired Indonesian/English scientific figures.
+
+Only text artists are localized: observations, binning, colors, and plotted data
+remain the same. Clinical variable codes and measurement units are preserved.
+"""
+import re
+
+# Long phrases precede individual terms so clinical/plot meaning is preserved.
+PHRASES = {
+    'Jumlah peserta cohort kandidat — audit kelayakan': 'Cohort candidate sample sizes — feasibility audit',
+    'Jumlah IDA — agregat baseline dan peserta tambahan': 'IDA counts — baseline aggregate and additional participants',
+    'Kandidat cohort': 'Cohort candidate',
+    'Tidak dapat ditentukan': 'Not ascertainable',
+    'IDA menurut jenis kelamin — pool analisis yang diizinkan': 'IDA by sex — permitted analysis pools',
+    'Pool analisis sensitivitas': 'Sensitivity analysis pool',
+    'Training A': 'Training A', 'Pool B': 'Pool B', 'Tambahan B': 'Additional B',
+    'Proporsi kelas — agregat cohort kandidat': 'Class proportions — candidate cohort aggregates',
+    'Missing biomarker — populasi usia/sex sebelum seleksi': 'Biomarker missingness — age/sex population before selection',
+    'Kandidat / cakupan nominal': 'Candidate / nominal scope',
+    'Status kehamilan publik perempuan 45–59 tahun': 'Public pregnancy status in women aged 45–59 years',
+    'Tidak hamil terverifikasi': 'Verified nonpregnant', 'Tidak tersedia': 'Unavailable',
+    'Status RIDEXPRG': 'RIDEXPRG status',
+    'Usia — pool analisis yang diizinkan': 'Age — permitted analysis pools',
+    'Komposisi jenis kelamin — pool sensitivitas': 'Sex composition — sensitivity pools',
+    'Dampak pengecualian CRP — audit aturan': 'Effect of CRP exclusion — rule audit',
+    'Sensitivitas aturan CRP — bukan replikasi implementasi lama': 'CRP rule sensitivity — not replication of the old implementation',
+    'Aturan hipotetis': 'Hypothetical rule',
+    'Current_conditional_ferritin': 'Current conditional ferritin rule',
+    'Hypothetical_exclude_CRP_gt5': 'Hypothetical exclusion: CRP >5 mg/L',
+    'A_training': 'Training A', 'B_additional_only': 'Additional B', 'C_nominal_only': 'C (nominal only)',
+    'ECDF empiris': 'Empirical ECDF',
+    'Jumlah kelas': 'Class counts',
+    'Tahap seleksi (nomor baris tabel)': 'Selection stage (table row number)',
+    'EDA executive dashboard — proporsi sampel analitis tanpa bobot; test tetap tersegel': 'EDA executive dashboard — unweighted analytical sample; test set remains sealed',
+    'Status kehamilan tidak pasti/kosong': 'Pregnancy status unknown/missing',
+    'Tidak diperiksa MEC / sex tidak valid': 'Not examined at MEC / invalid sex code',
+    'Biomarker label tidak valid': 'Invalid label biomarkers',
+    'CRP tidak tersedia: label uncertain': 'CRP unavailable: uncertain label',
+    'Ferritin tidak tersedia': 'Ferritin unavailable',
+    'Hb tidak tersedia': 'Hemoglobin unavailable',
+    'Di luar usia 20–44': 'Outside ages 20–44',
+    'DEMO awal': 'Initial DEMO sample',
+    'Perempuan tidak hamil': 'Nonpregnant women',
+    'Laki-laki': 'Men', 'Perempuan': 'Women',
+    'Peserta dikeluarkan pada tahap ini': 'Participants excluded at this stage',
+    'Kehilangan peserta: alasan saling eksklusif': 'Participant exclusions: mutually exclusive reasons',
+    'Attrition berurutan: denominator tahap sebelumnya': 'Sequential attrition: previous-stage denominator',
+    'Peserta tersisa': 'Participants remaining',
+    'Peserta unik pada sumber NHANES 2017–2018': 'Unique participants in NHANES 2017–2018 source files',
+    'Alur integrasi sumber dan seleksi cohort (bukan diagram kausal)': 'Source integration and cohort selection flow',
+    'left join pada SEQN': 'left join on SEQN',
+    'Irisan 4 sumber': 'Four-source intersection',
+    'Cohort eligible': 'Eligible cohort',
+    'Sumber pemeriksaan': 'Examination source',
+    'Jumlah peserta': 'Number of participants',
+    'Matriks missingness training (1=missing)': 'Training missingness matrix (1=missing)',
+    'Record training (urutan disimpan)': 'Training records (saved order)',
+    'Missingness menurut sex — training': 'Training missingness by sex',
+    'Kelengkapan training: prediktor + biomarker label': 'Training completeness: predictors and label biomarkers',
+    'Ada missing': 'Any missing value', 'Complete case': 'Complete case',
+    'Status kelengkapan': 'Completeness status',
+    'Ketersediaan ferritin per cakupan usia — audit desain sumber': 'Ferritin availability by age — source design audit',
+    'Hasil ferritin tersedia (%)': 'Ferritin results available (%)',
+    'Kelompok usia (tahun)': 'Age group (years)',
+    'Mean/SD belum di-fit': 'Mean/SD not fitted',
+    'Boxplot; titik ekstrem dipertahankan': 'Boxplot; extreme observations retained',
+    'Violin: estimasi kepadatan': 'Violin: estimated density',
+    'Q–Q normal: pemeriksaan visual': 'Normal Q–Q: visual assessment',
+    'Kuantil teoretis normal': 'Theoretical normal quantiles',
+    'Nilai terurut': 'Ordered values',
+    'Tampilan log10; bukan transformasi model': 'Log10 display; not a model transformation',
+    'Sensitivitas tampilan: bins Freedman–Diaconis': 'Display sensitivity: Freedman–Diaconis bins',
+    'Q–Q tidak terdefinisi: variasi tidak cukup': 'Q–Q undefined: insufficient variation',
+    'Proporsi kumulatif': 'Cumulative proportion',
+    'Proporsi sampel analitis training': 'Training analytical sample proportions',
+    'Label operasional': 'Operational label',
+    'Usia menurut label — training': 'Training age distribution by label',
+    'Dukungan kelas menurut usia': 'Class support by age group',
+    'Usia menurut label': 'Age by label',
+    'Komposisi sex — training': 'Training sex composition',
+    'Komposisi sex training': 'Training sex composition',
+    'Proporsi IDA menurut sex': 'IDA proportion by sex',
+    'Proporsi IDA menurut age_group': 'IDA proportion by age group',
+    'IDA dalam subgroup (%)': 'IDA within subgroup (%)',
+    'Distribusi bersyarat label': 'Distribution conditional on label',
+    'Label (0=non-IDA; 1=IDA)': 'Label (0=non-IDA; 1=IDA)',
+    'Kepadatan / ECDF': 'Density / ECDF',
+    'hubungan dengan label': 'association with label',
+    'Pearson: hubungan linier': 'Pearson: linear association',
+    'Spearman: hubungan monotonic': 'Spearman: monotonic association',
+    'Prediktor numerik': 'Numeric predictors',
+    'Pairplot CBC terpilih': 'Pairplot of selected CBC predictors',
+    'Nilai ekstrem berbasis IQR': 'IQR-based extreme observations',
+    'Di luar Q1−1.5IQR / Q3+1.5IQR (%)': 'Outside Q1−1.5IQR / Q3+1.5IQR (%)',
+    'Variabel (satuan asli pada tabel)': 'Variable (original units in table)',
+    'Ferritin (µg/L; skala log)': 'Ferritin (µg/L; log scale)',
+    'distribusi kelas': 'class distribution',
+    'Ukuran client': 'Client sample sizes',
+    'Proporsi IDA per client': 'IDA proportion per client',
+    'Training global': 'Global training pool',
+    'Overlay distribusi MCV': 'MCV distribution overlays',
+    'Usia antarclient': 'Age across clients',
+    'PCA untuk visualisasi saja': 'PCA for visualization only',
+    'Dashboard heterogenitas': 'Heterogeneity dashboard',
+    'CV ukuran client': 'Client sample size CV',
+    'Rentang proporsi IDA': 'Range of IDA proportions',
+    'Rerata JSD label (bits)': 'Mean label JSD (bits)',
+    'Heterogenitas label aktual': 'Observed label heterogeneity',
+    'Rerata JSD (bits)': 'Mean JSD (bits)',
+    'Kolom excluded': 'Excluded variables',
+    'Prediktor mentah': 'Raw predictors',
+    'Missing prediktor training': 'Missing training predictor cells',
+    'Cohort kandidat': 'Candidate cohort',
+    'Finalisasi ilmiah': 'Scientific finalization',
+    'Pengesahan eksperimen': 'Experiment protocol approval',
+    'Leakage audit': 'Leakage audit',
+    'Teknis': 'Technical checks',
+    'ukuran dan label': 'sample size and labels',
+    'Training IDA': 'Training IDA',
+    'Usia training': 'Training age',
+    'Kelangkaan kasus positif asli': 'Scarcity of observed positive cases',
+    'Kasus IDA diketahui per tahap': 'Known IDA cases by selection stage',
+    'Status IDA belum dapat ditentukan': 'IDA status not ascertainable',
+    'Hanya dalam cakupan label kandidat': 'Within the candidate label scope only',
+    'Kasus positif asli': 'Observed positive cases',
+    'IDA per jenis kelamin': 'IDA cases by sex',
+    'Peserta dengan biomarker tidak lengkap': 'Participants with incomplete biomarkers',
+    'Nilai tidak dapat ditentukan bukan non-IDA': 'Uncertain values are not non-IDA',
+    'Distribusi CBC menurut sex': 'CBC distributions by sex',
+    'Usia dan parameter hematologi': 'Age and hematology parameters',
+    'Belum fit; rekomendasi saja': 'Not fitted; recommendations only',
+    'Kesiapan': 'Readiness',
+    'tahun': 'years',
+    'Hamil': 'Pregnant',
+    'audit label': 'label audit',
+    'non_IDA': 'non-IDA',
+    'female': 'Women', 'male': 'Men',
+}
+WORDS = {
+    'Jumlah':'Count','Peserta':'Participants','peserta':'participants',
+    'Sumber':'Source','sumber':'source','Variabel':'Variable','variabel':'variable',
+    'Distribusi':'Distribution','distribusi':'distribution','Missing':'Missing',
+    'Usia':'Age','usia':'age','Kepadatan':'Density','prediktor':'predictor',
+    'Proporsi':'Proportion','proporsi':'proportion','kelas':'classes',
+    'menurut':'by','Skenario':'Scenario','skenario':'scenario','Kelas':'Class',
+    'klien':'clients','Klien':'Client','diketahui':'known',
+    'Tahap':'Stage','tahap':'stage','tersedia':'available','awal':'initial',
+    'ketidakpastian':'uncertainty','sebelum':'before','sesudah':'after',
+}
+
+
+def localize(text, language):
+    text=str(text)
+    if language not in ['id','en']:
+        raise ValueError('Supported figure languages: id, en')
+    if language=='id':
+        result=text.replace('non_IDA','non-IDA').replace('female','Perempuan').replace('male','Laki-laki')
+        for source,target in {'Current_conditional_ferritin':'Ferritin kondisional saat ini',
+                              'Hypothetical_exclude_CRP_gt5':'Hipotetis: keluarkan CRP >5 mg/L',
+                              'A_training':'Training A','B_additional_only':'Tambahan B','C_nominal_only':'C (nominal)'}.items():
+            result=result.replace(source,target)
+        result=re.sub(r'\bsex\b','jenis kelamin',result,flags=re.I)
+        result=result.replace('planned runs','run direncanakan').replace('trained','dilatih')
+        result=result.replace('variance','varians').replace('inflamed','Indikasi inflamasi')
+        return {'False':'Tidak','True':'Ya'}.get(result,result)
+    result=text
+    for source,target in sorted(PHRASES.items(),key=lambda pair:-len(pair[0])):
+        result=result.replace(source,target)
+    for source,target in WORDS.items():
+        result=re.sub(r'(?<![A-Za-z_])'+re.escape(source)+r'(?![A-Za-z_])',target,result)
+    result=result.replace('inflamed','Inflammation indication')
+    return {'False':'No','True':'Yes'}.get(result,result)

@@ -1,0 +1,43 @@
+{
+  "version": "notebook04-evaluation-v1",
+  "authorization": "User explicit Notebook04 master prompt, 2026-11-04 Asia/Bangkok",
+  "default_phase": "FINAL_TEST_LOCKED",
+  "allowed_phases": [
+    "MONITORING_ONLY",
+    "FINAL_TEST_LOCKED"
+  ],
+  "device": "cpu",
+  "torch_threads": 1,
+  "round": 100,
+  "threshold": 0.5,
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "representative_seed": 42,
+  "calibration_bins": 5,
+  "selection_order": [
+    "mean_f1_desc",
+    "mean_recall_desc",
+    "mean_unweighted_log_loss_asc",
+    "predeclared_configuration_order"
+  ],
+  "test_scope": "selected configuration, all three seeds only",
+  "plots_representative_seed": 42,
+  "score_distribution_algorithm": "FedAvg",
+  "statistical_analysis": "descriptive paired seed differences, sample SD ddof=1, no hypothesis p-values",
+  "binomial_intervals": "Wilson 95%, per seed precision/recall/specificity; conditional descriptive intervals",
+  "undefined_policy": "null plus reason; do not fabricate zeros",
+  "final_phase_policy": "write once, reuse only after hash/selection/source verification",
+  "retraining": false,
+  "recalibration": false,
+  "test_based_tuning": false,
+  "llm_candidates_planned_only": [
+    "Rule-based template",
+    "Qwen3-4B-Instruct-2507",
+    "MedGemma 1.5 4B",
+    "Sahabat-AI Llama3 8B Instruct",
+    "Sahabat-AI Gemma2 9B Instruct"
+  ]
+}

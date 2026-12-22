@@ -1,0 +1,50 @@
+{
+  "columns_in_weight_order": [
+    "monitoring_f1_mean",
+    "inference_latency_median_ms_mean",
+    "train_runtime_seconds_mean"
+  ],
+  "direction": [
+    "max",
+    "min",
+    "min"
+  ],
+  "weights": {
+    "primary": [
+      0.6,
+      0.3,
+      0.1
+    ],
+    "balanced": [
+      0.5,
+      0.3,
+      0.2
+    ],
+    "performance_oriented": [
+      0.75,
+      0.2,
+      0.05
+    ],
+    "website_latency_oriented": [
+      0.5,
+      0.45,
+      0.05
+    ]
+  },
+  "provenance": "Exploratory policies defined after V2 and before scoring 04.e",
+  "zero_range_score": 0.5,
+  "tie_break": [
+    "mean monitoring recall descending",
+    "mean monitoring F1 descending",
+    "mean seed median latency ascending",
+    "mean run time ascending",
+    "scenario, algorithm, model ascending"
+  ],
+  "normalization_pool": "All 36 configurations; fixed scores reused when applying recall floors",
+  "exploratory_mean_recall_floors": [
+    0.75,
+    0.875,
+    1.0
+  ],
+  "local_weight_sensitivity": "Each of six directed transfers of 0.05 between two primary weights"
+}

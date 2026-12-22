@@ -1,0 +1,11 @@
+{
+  "age_inclusive": [
+    20,
+    44
+  ],
+  "sex_code": 2,
+  "pregnancy_code": 2,
+  "MEC_RIDSTATR": 2,
+  "label_validity": "Hb and ferritin finite > 0; CRP finite >= 0",
+  "predictor_validity": "All eight raw predictors finite; no outlier deletion or fitting"
+}

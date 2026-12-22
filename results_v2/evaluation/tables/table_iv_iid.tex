@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\caption{IID monitoring performance at round100. Positive-class IDA F1, recall, ROC-AUC and MCC; mean and sample SD across three training seeds.}
+\label{tab:table_iv_iid}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+algorithm & model & f1 & recall & roc\_auc & mcc \\
+\midrule
+FedAvg & LR & 0.6667 ± 0.0000 & 1.0000 ± 0.0000 & 0.9915 ± 0.0009 & 0.6853 ± 0.0000 \\
+FedAvg & MLP & 0.7873 ± 0.0220 & 1.0000 ± 0.0000 & 0.9924 ± 0.0019 & 0.7925 ± 0.0200 \\
+FedAvg & MLP\_LN & 0.8077 ± 0.0897 & 0.8750 ± 0.1250 & 0.9940 ± 0.0036 & 0.7996 ± 0.0972 \\
+FedAvg & ResMLP & 0.8889 ± 0.0000 & 1.0000 ± 0.0000 & 0.9956 ± 0.0005 & 0.8876 ± 0.0000 \\
+FedProx & LR & 0.6667 ± 0.0000 & 1.0000 ± 0.0000 & 0.9915 ± 0.0009 & 0.6853 ± 0.0000 \\
+FedProx & MLP & 0.7873 ± 0.0220 & 1.0000 ± 0.0000 & 0.9924 ± 0.0019 & 0.7925 ± 0.0200 \\
+FedProx & MLP\_LN & 0.7967 ± 0.0786 & 0.9167 ± 0.1443 & 0.9927 ± 0.0014 & 0.7915 ± 0.0894 \\
+FedProx & ResMLP & 0.8889 ± 0.0000 & 1.0000 ± 0.0000 & 0.9956 ± 0.0005 & 0.8876 ± 0.0000 \\
+FedNova & LR & 0.6667 ± 0.0000 & 1.0000 ± 0.0000 & 0.9915 ± 0.0009 & 0.6853 ± 0.0000 \\
+FedNova & MLP & 0.7873 ± 0.0220 & 1.0000 ± 0.0000 & 0.9924 ± 0.0019 & 0.7925 ± 0.0200 \\
+FedNova & MLP\_LN & 0.8390 ± 0.0376 & 0.9583 ± 0.0722 & 0.9924 ± 0.0057 & 0.8382 ± 0.0320 \\
+FedNova & ResMLP & 0.8889 ± 0.0000 & 1.0000 ± 0.0000 & 0.9956 ± 0.0005 & 0.8876 ± 0.0000 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

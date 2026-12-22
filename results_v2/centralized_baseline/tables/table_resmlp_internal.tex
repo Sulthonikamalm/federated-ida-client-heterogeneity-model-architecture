@@ -1,0 +1,13 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Descriptive internal comparison of the fixed ResMLP models. Three training seeds.}\label{tab:centralized-internal}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & P & R & F1 & Loss\\
+\midrule
+Centralized ResMLP & $0.640\pm0.017$ & $0.917\pm0.029$ & $0.753\pm0.021$ & $0.135\pm0.003$\\
+ResMLP/FedProx/IID & $0.596\pm0.009$ & $0.983\pm0.029$ & $0.742\pm0.012$ & $0.137\pm0.007$\\
+\bottomrule
+\end{tabular}
+\end{table}

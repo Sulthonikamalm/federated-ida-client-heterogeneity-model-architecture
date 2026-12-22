@@ -1,0 +1,64 @@
+{
+  "protocol_version": "04.f-v2",
+  "selection_status": "Author-specified provisional configuration, frozen before this evaluation run.",
+  "supervisor_approved": false,
+  "model_class": "ResidualMLP",
+  "model": "ResMLP",
+  "algorithm": "FedProx",
+  "scenario": "iid",
+  "seed": 42,
+  "final_round": 100,
+  "run_id": "ResMLP_FedProx_iid_seed42",
+  "feature_order": [
+    "RIDAGEYR",
+    "RIAGENDR",
+    "LBXRBCSI",
+    "LBXMCVSI",
+    "LBXRDW",
+    "LBXWBCSI",
+    "LBXPLTSI",
+    "LBXMPSI"
+  ],
+  "architecture_identifier": "ResMLP",
+  "proximal_coefficient": 0.01,
+  "checkpoint_path": "results_v2/checkpoints/training/ResMLP_FedProx_iid_seed42.pt",
+  "checkpoint_sha256": "bf3358073e018e2e692b46457d0061e400970e276307ac1bd38b260b3f5794a1",
+  "state_sha256": "3c17578c8a64852dffce7d9b9cf7480fca7ae1d93fcc6b250da175b47c1662a2",
+  "parameter_count": 2945,
+  "preprocessing_path": "data/processed/preprocessing/frozen_pipeline.json",
+  "preprocessing_sha256": "96cf3679da7adbc732c09230ca353c87a2408ab92428845475b7dad1f406ce0c",
+  "feature_contract_path": "data/processed/preprocessing/feature_contract.json",
+  "feature_contract_sha256": "700219d7f56e439633aa2491b6006ef84d765f4c232cce0787e7fa2e1b9db482",
+  "numeric_feature_order": [
+    "RIDAGEYR",
+    "LBXRBCSI",
+    "LBXMCVSI",
+    "LBXRDW",
+    "LBXWBCSI",
+    "LBXPLTSI",
+    "LBXMPSI"
+  ],
+  "sex_encoding": {
+    "1": 0,
+    "2": 1
+  },
+  "dtype": "float32",
+  "threshold": 0.5,
+  "architecture_source_sha256": "45f5fffecda5c74f1f0458793dfa2c99c6f4fcc51a8c332e28c1060cac7db978",
+  "training_experiment_identity": "ef5aa5d7491fc34701e45d78f3f3fc727627afcf3aeea344621e558d8f833341",
+  "selection_provenance": [
+    "results_v2/evaluation/selection/model_selection_v2.json",
+    "results_v2/deployment_selection/policy_revision/selection/provisional_deployment_recommendation_v2.json",
+    "Explicit 04.f author instruction"
+  ],
+  "historical_exposure": "Fixed internal test pernah dibuka pada V1. Kohort temporal NHANES juga telah diperiksa pada V1. Evaluasi temporal berikutnya bersifat eksploratif.",
+  "software": {
+    "torch": "2.7.1+cu118",
+    "numpy": "1.26.4",
+    "pandas": "2.2.0",
+    "scipy": "1.11.4",
+    "scikit-learn": "1.4.0",
+    "matplotlib": "3.7.5"
+  },
+  "frozen_before_external_outcome_read_utc": "2026-11-05T06:25:29.478242+00:00"
+}

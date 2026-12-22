@@ -1,0 +1,31 @@
+parameter,setting
+Dataset,NHANES 2017-2018
+Cohort,1751 participants;98 IDA;1653 non-IDA
+Feature count,8
+Feature order,"RIDAGEYR,RIAGENDR,LBXRBCSI,LBXMCVSI,LBXRDW,LBXWBCSI,LBXPLTSI,LBXMPSI"
+Training size,1260;70 IDA
+Monitoring size,140;8 IDA
+Fixed internal test size,351;20 IDA;historically exposed
+Clients,3
+Distribution scenarios,"iid,noniid_alpha_0p5,noniid_alpha_0p1"
+FL algorithms,"FedAvg,FedProx,FedNova"
+Architectures,"LR,MLP,MLP_LN,ResMLP"
+Training seeds,"42,123,456"
+Local epochs,2
+Batch size,32
+Partial batch,retained
+Optimizer,SGD
+Learning rate,0.01
+Momentum,0.0
+Weight decay,0.0
+Communication rounds,100
+Positive class weight,17
+FedProx mu,0.01
+Decision threshold,0.5
+Participation,100%
+Total runs,108
+Unique configurations,36
+Runtime device,CPU;one thread;sequential clients
+Partition seed,42
+SD definition,sample SD;ddof=1;not a patient-population CI
+Test interpretation,descriptive post-hoc

@@ -1,0 +1,34 @@
+model,architecture_definition,input_features,input_dimensionality,hidden_layers,activation,normalization,residual_connection,output,dtype,loss,parameter_count,trainable_parameter_count
+LR,"LogisticRegression(
+  (linear): Linear(in_features=8, out_features=1, bias=True)
+)","RIDAGEYR,RIAGENDR,LBXRBCSI,LBXMCVSI,LBXRDW,LBXWBCSI,LBXPLTSI,LBXMPSI",8,,none,none,False,"raw logit shape(batch,)",float32,"BCEWithLogitsLoss(pos_weight=17), mean over batch examples",9,9
+MLP,"MLP(
+  (layers): Sequential(
+    (0): Linear(in_features=8, out_features=32, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=32, out_features=16, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=16, out_features=1, bias=True)
+  )
+)","RIDAGEYR,RIAGENDR,LBXRBCSI,LBXMCVSI,LBXRDW,LBXWBCSI,LBXPLTSI,LBXMPSI",8,"32,16",ReLU,none,False,"raw logit shape(batch,)",float32,"BCEWithLogitsLoss(pos_weight=17), mean over batch examples",833,833
+MLP_LN,"MLPLayerNorm(
+  (layers): Sequential(
+    (0): Linear(in_features=8, out_features=32, bias=True)
+    (1): LayerNorm((32,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Linear(in_features=32, out_features=16, bias=True)
+    (4): LayerNorm((16,), eps=1e-05, elementwise_affine=True)
+    (5): ReLU()
+    (6): Linear(in_features=16, out_features=1, bias=True)
+  )
+)","RIDAGEYR,RIAGENDR,LBXRBCSI,LBXMCVSI,LBXRDW,LBXWBCSI,LBXPLTSI,LBXMPSI",8,"32,16",ReLU,"LayerNorm(32),LayerNorm(16)",False,"raw logit shape(batch,)",float32,"BCEWithLogitsLoss(pos_weight=17), mean over batch examples",929,929
+ResMLP,"ResidualMLP(
+  (input): Linear(in_features=8, out_features=32, bias=True)
+  (block): Sequential(
+    (0): Linear(in_features=32, out_features=32, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=32, out_features=32, bias=True)
+  )
+  (hidden): Linear(in_features=32, out_features=16, bias=True)
+  (output): Linear(in_features=16, out_features=1, bias=True)
+)","RIDAGEYR,RIAGENDR,LBXRBCSI,LBXMCVSI,LBXRDW,LBXWBCSI,LBXPLTSI,LBXMPSI",8,"32,32,32,16",ReLU,none,True,"raw logit shape(batch,)",float32,"BCEWithLogitsLoss(pos_weight=17), mean over batch examples",2945,2945

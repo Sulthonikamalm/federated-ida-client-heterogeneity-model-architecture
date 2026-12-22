@@ -1,0 +1,14 @@
+\begin{table*}[t]
+\centering
+\caption{Monitoring-selected configuration on the historically exposed fixed internal test set. Descriptive post-hoc evaluation at threshold0.50; mean and sample SD across three seeds, not independent patient populations.}
+\label{tab:internaltest}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllllllll}
+\toprule
+scenario & algorithm & model & precision & recall & f1 & specificity & roc\_auc & average\_precision & mcc & log\_loss & brier \\
+\midrule
+iid & FedProx & ResMLP & 0.5960 ± 0.0091 & 0.9833 ± 0.0289 & 0.7421 ± 0.0120 & 0.9597 ± 0.0017 & 0.9915 ± 0.0003 & 0.8677 ± 0.0103 & 0.7490 ± 0.0149 & 0.1373 ± 0.0072 & 0.0336 ± 0.0015 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

@@ -1,0 +1,14 @@
+{
+  "version": "04.f-v2",
+  "primary_target": "Same V2 operational formula on official released numerical units",
+  "primary_hb": "Released LBXHGB g/dL",
+  "primary_ferritin": "Released LBXFER ng/mL, numerically µg/L",
+  "primary_crp": "Released LBXHSCRP mg/L; no new cross-assay regression in primary labels",
+  "ferritin_I": "CDC already adjusted released E170 measurements forward; no double correction",
+  "crp_I": "Assay differs from J; official 0.8695*x+0.2954 is limited to x<=23 mg/L",
+  "crp_L": "Variable/codebook/LOD use mg/L; regression paragraph says mg/dL. No guessed intercept conversion",
+  "label_audit_only": "Compare released labels against documented I bridge within domain; retain >23 unchanged with flag",
+  "assay_equivalence_claim": false,
+  "decision_basis": "Documentation audit, before 04.f cohort label reconstruction",
+  "limits": "Residual measurement non-equivalence retained as a scientific limitation"
+}

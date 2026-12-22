@@ -1,0 +1,20 @@
+{
+  "device": "CPU",
+  "threads": 1,
+  "interop_threads": 1,
+  "cpu_affinity": "One common logical processor",
+  "batch_size": 1,
+  "features": 8,
+  "dtype": "float32",
+  "mode": "eval and inference_mode",
+  "sessions": 8,
+  "timed_calls_per_checkpoint_per_session": 150,
+  "warmup_per_session": 50,
+  "process_strategy": "Fresh sequential processes on one host, no concurrent benchmark workers",
+  "order_seed": 4105,
+  "input": "Same first row of frozen monitoring for all runs and sessions",
+  "timer": "perf_counter_ns; individually timed calls; report timer baseline without subtracting",
+  "model_only": "Eager PyTorch CPU forward plus sigmoid with prebuilt tensor and loaded model",
+  "preprocessing_only": "Numeric raw row to encoded, scaled float32 CPU tensor",
+  "reference": "https://docs.pytorch.org/tutorials/recipes/recipes/benchmark.html"
+}

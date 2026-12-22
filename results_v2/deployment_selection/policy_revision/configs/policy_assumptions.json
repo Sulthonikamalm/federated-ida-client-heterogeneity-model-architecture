@@ -1,0 +1,16 @@
+{
+  "analysis_version": "04.e.1-v2",
+  "latency_service_requirement_approved": false,
+  "minimum_screening_performance_approved": false,
+  "f1_tolerance_approved": false,
+  "supervisor_approval_evidence": null,
+  "latency_aggregation": {
+    "median_ms": "Archived arithmetic mean of three checkpoint medians",
+    "p95_ms": "Archived arithmetic mean of three checkpoint P95s",
+    "feasibility_guard": "Maximum of three checkpoint medians or P95s, as labeled"
+  },
+  "clinical_caution": "Prototipe skrining penelitian. Indikasi skrining memerlukan pemeriksaan profesional.",
+  "historical_exposure": "Fixed internal test pernah dibuka pada V1. Kohort temporal NHANES juga telah diperiksa pada V1. Evaluasi temporal berikutnya bersifat eksploratif.",
+  "input_scope": "Monitoring round 100, original training runtime, original CPU timing and manifests",
+  "historical_manifest_scope": "Original 04.e manifest covers its listed artifacts; revision has a separate manifest"
+}

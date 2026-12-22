@@ -1,0 +1,18 @@
+{
+  "revision": "eda-only-bilingual-v2",
+  "stage": "EDA_ONLY",
+  "preserved_data_protocol": "ida-nhanes-2017-2018-v1",
+  "split_seed": 42,
+  "partition_seed": 42,
+  "planned_training_seeds": [42, 123, 456],
+  "planned_configurations": 12,
+  "planned_training_runs": 36,
+  "partitions_fixed_across_training_seeds": true,
+  "fit_final_preprocessing": false,
+  "perform_imputation": false,
+  "train_models": false,
+  "figure_languages": ["id", "en"],
+  "figure_dpi": 300,
+  "scientific_status": "pending_final_cohort_and_experiment_protocol_review",
+  "legacy_config_note": "eda_protocol.json is preserved byte-for-byte to retain the existing data/split lock. Its preprocessing entry is a historical proposal only, superseded by this EDA-only scope; no fitted pipeline is active."
+}

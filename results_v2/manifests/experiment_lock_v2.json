@@ -1,0 +1,112 @@
+{
+  "experiment_identity": "ef5aa5d7491fc34701e45d78f3f3fc727627afcf3aeea344621e558d8f833341",
+  "created_utc": "2026-11-04T08:08:41.270053+00:00",
+  "config": {
+    "version": "federated-anemia-training-v2",
+    "models": [
+      "LR",
+      "MLP",
+      "MLP_LN",
+      "ResMLP"
+    ],
+    "algorithms": [
+      "FedAvg",
+      "FedProx",
+      "FedNova"
+    ],
+    "scenarios": {
+      "iid": null,
+      "noniid_alpha_0p5": 0.5,
+      "noniid_alpha_0p1": 0.1
+    },
+    "training_seeds": [
+      42,
+      123,
+      456
+    ],
+    "rounds": 100,
+    "local_epochs": 2,
+    "batch_size": 32,
+    "drop_last": false,
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "momentum": 0.0,
+    "weight_decay": 0.0,
+    "client_count": 3,
+    "participation": 1.0,
+    "pos_weight": 17.0,
+    "fedprox_mu": 0.01,
+    "threshold": 0.5,
+    "device": "cpu",
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "deterministic_algorithms": true,
+    "partition_seed": 42,
+    "minimum_client_size": 32,
+    "maximum_partition_attempts": 100,
+    "partition_acceptance": "Inherited V1 minimum-size-only rule, no seed retry or performance selection",
+    "loss": "BCEWithLogitsLoss(pos_weight=17), mean over batch examples",
+    "monitoring_loss": "Unweighted BCEWithLogitsLoss over all 140 participants",
+    "fednova": "tau_eff=sum(p_k*tau_k); w_next=w-tau_eff*sum(p_k*(w-w_k)/tau_k)",
+    "client_execution": "sequential; optimizer reset every client/round",
+    "checkpoint_policy": "final round 100 only; resume validates receipts, logs, state and predictions",
+    "undefined_metric_policy": "NaN with explicit reason for zero denominator; never fabricated",
+    "seed_policy": {
+      "partition": 42,
+      "initialization": "SHA256(domain=initial_model_v1, model, training_seed), independent of scenario/algorithm",
+      "minibatch": "SHA256(domain=minibatch_v1, seed, scenario, client, round, epoch), excludes model/algorithm",
+      "scope": "Python/NumPy/Torch seeded; independent local generators; no run-order dependence"
+    },
+    "test_history": "Fixed test opened in V1 before V2 design; exploratory extension, not independent confirmation",
+    "test_access": "PROHIBITED",
+    "selection": "No checkpoint/configuration selection in Notebook03; round100 for every run"
+  },
+  "inputs": {
+    "data/processed/preprocessing/feature_contract.json": "700219d7f56e439633aa2491b6006ef84d765f4c232cce0787e7fa2e1b9db482",
+    "data/processed/preprocessing/frozen_pipeline.json": "96cf3679da7adbc732c09230ca353c87a2408ab92428845475b7dad1f406ce0c",
+    "data/processed/preprocessing/training.npz": "d4065331d6138fefde5424f4d82854f5eec90b6fddc9df395c94ad951d3e9953",
+    "data/processed/preprocessing/monitoring.npz": "229180495dfd7df12e24ae7f80d724c2f5871a7e9086ec94840bef95d34c000d",
+    "data/splits/splits.json": "6b8841902746741c08368ad2116ba20ccb5f1a4865983aa05f5034fc33475c83",
+    "data/splits/iid_clients.json": "9d1430d2af46cfd38e3dd3f57e59608a624adf525933600b543ab6c66c8f9018",
+    "data/splits/noniid_clients.json": "f3dd6947a547a2906354af77a6bc01135cac0b3794ce140134417b18c7ae055e",
+    "results/reports/preprocessing/preprocessing_manifest.json": "b46606735d46998d0e1c2380cb39121af7e62ae0d44269bb44603c20838bdf59"
+  },
+  "partitions": {
+    "iid": {
+      "alpha": null,
+      "seed": 42,
+      "origin": "data/splits/iid_clients.json",
+      "source_sha256": "9d1430d2af46cfd38e3dd3f57e59608a624adf525933600b543ab6c66c8f9018",
+      "regenerated": false,
+      "membership_sha256": "8c5f2e3e5bdd8f6dd136076f54cbfb1757b5f17e3b63c41440cebcc30069d011"
+    },
+    "noniid_alpha_0p5": {
+      "alpha": 0.5,
+      "seed": 42,
+      "origin": "data/splits/noniid_clients.json",
+      "source_sha256": "f3dd6947a547a2906354af77a6bc01135cac0b3794ce140134417b18c7ae055e",
+      "regenerated": false,
+      "membership_sha256": "fe8233a05600951be046ce997199a06d4d57f9b7132a3d06e0d826308340cc6d"
+    },
+    "noniid_alpha_0p1": {
+      "alpha": 0.1,
+      "seed": 42,
+      "origin": "results_v2\\partitions\\noniid_alpha_0p1_indices.npz",
+      "source_sha256": "f32885fde43d7c971f495d18b36bf6f8a44aef83db99b4a51dd2af3bc070eb1d",
+      "draw_receipt": "results_v2\\partitions\\noniid_alpha_0p1_draw.json",
+      "accepted_attempt": 2,
+      "membership_sha256": "92991112225c2f61af7ec00a25519d89d1fa8d93b842b8af1fdf38f27de4b9c6"
+    }
+  },
+  "notebook_source_sha256": "45f5fffecda5c74f1f0458793dfa2c99c6f4fcc51a8c332e28c1060cac7db978",
+  "software": {
+    "torch": "2.7.1+cu118",
+    "numpy": "1.26.4",
+    "pandas": "2.2.0",
+    "scikit-learn": "1.4.0",
+    "nbformat": "5.10.4",
+    "nbclient": "0.10.2",
+    "psutil": "7.0.0"
+  },
+  "implementation_sha256": "f769be5ca3323ee2f5dfa564aa309505902d197c7aaf6b835b44a4e0a366e699"
+}

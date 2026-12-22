@@ -1,0 +1,59 @@
+{
+  "contrast_provenance": "Exploratory V2-informed contrasts fixed before testing in 04.e",
+  "contrasts": [
+    {
+      "contrast": "A",
+      "A": {
+        "scenario": "iid",
+        "algorithm": "FedAvg",
+        "model": "ResMLP"
+      },
+      "B": {
+        "scenario": "iid",
+        "algorithm": "FedProx",
+        "model": "ResMLP"
+      },
+      "motivation": "Membandingkan agregasi pada partisi IID untuk ResMLP."
+    },
+    {
+      "contrast": "B",
+      "A": {
+        "scenario": "noniid_alpha_0p1",
+        "algorithm": "FedAvg",
+        "model": "MLP_LN"
+      },
+      "B": {
+        "scenario": "noniid_alpha_0p1",
+        "algorithm": "FedNova",
+        "model": "MLP_LN"
+      },
+      "motivation": "Membandingkan agregasi pada heterogenitas tertinggi untuk MLP-LN."
+    },
+    {
+      "contrast": "C",
+      "A": {
+        "scenario": "iid",
+        "algorithm": "FedAvg",
+        "model": "MLP"
+      },
+      "B": {
+        "scenario": "iid",
+        "algorithm": "FedAvg",
+        "model": "ResMLP"
+      },
+      "motivation": "Membandingkan kapasitas arsitektur nonlinear pada protokol FedAvg IID."
+    }
+  ],
+  "alternative": "two-sided",
+  "null": "Pairwise differences symmetric about zero",
+  "alpha": 0.05,
+  "family": "Three planned contrasts within each endpoint. Untestable rows reserve a Holm slot.",
+  "difference_rounding_decimals": 12,
+  "zeros": "Wilcox: drop zeros; all zero is untestable",
+  "ties": "Midranks; exhaustively enumerate sign assignments for tied nonzero magnitudes",
+  "units": {
+    "f1": "seed",
+    "training_runtime": "seed",
+    "inference_latency": "process session"
+  }
+}

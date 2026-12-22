@@ -1,0 +1,49 @@
+\begin{table*}[t]
+\centering
+\caption{CPU simulation runtime, mean and sample SD across three seeds. Sequential clients; not network latency.}
+\label{tab:runtime}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+scenario & algorithm & model & parameter\_count & runtime\_seconds \\
+\midrule
+iid & FedAvg & LR & 9 & 5.116 ± 0.028 \\
+noniid\_alpha\_0p5 & FedAvg & LR & 9 & 5.007 ± 0.035 \\
+noniid\_alpha\_0p1 & FedAvg & LR & 9 & 5.045 ± 0.027 \\
+iid & FedProx & LR & 9 & 6.424 ± 0.046 \\
+noniid\_alpha\_0p5 & FedProx & LR & 9 & 6.208 ± 0.068 \\
+noniid\_alpha\_0p1 & FedProx & LR & 9 & 6.478 ± 0.073 \\
+iid & FedNova & LR & 9 & 5.124 ± 0.016 \\
+noniid\_alpha\_0p5 & FedNova & LR & 9 & 4.948 ± 0.066 \\
+noniid\_alpha\_0p1 & FedNova & LR & 9 & 5.034 ± 0.016 \\
+iid & FedAvg & MLP & 833 & 6.573 ± 0.023 \\
+noniid\_alpha\_0p5 & FedAvg & MLP & 833 & 6.458 ± 0.039 \\
+noniid\_alpha\_0p1 & FedAvg & MLP & 833 & 6.633 ± 0.081 \\
+iid & FedProx & MLP & 833 & 9.551 ± 0.056 \\
+noniid\_alpha\_0p5 & FedProx & MLP & 833 & 9.199 ± 0.132 \\
+noniid\_alpha\_0p1 & FedProx & MLP & 833 & 9.820 ± 0.352 \\
+iid & FedNova & MLP & 833 & 6.707 ± 0.098 \\
+noniid\_alpha\_0p5 & FedNova & MLP & 833 & 6.364 ± 0.051 \\
+noniid\_alpha\_0p1 & FedNova & MLP & 833 & 6.556 ± 0.015 \\
+iid & FedAvg & MLP\_LN & 929 & 7.841 ± 0.087 \\
+noniid\_alpha\_0p5 & FedAvg & MLP\_LN & 929 & 7.592 ± 0.063 \\
+noniid\_alpha\_0p1 & FedAvg & MLP\_LN & 929 & 7.795 ± 0.032 \\
+iid & FedProx & MLP\_LN & 929 & 12.297 ± 0.111 \\
+noniid\_alpha\_0p5 & FedProx & MLP\_LN & 929 & 11.724 ± 0.080 \\
+noniid\_alpha\_0p1 & FedProx & MLP\_LN & 929 & 12.159 ± 0.123 \\
+iid & FedNova & MLP\_LN & 929 & 7.842 ± 0.071 \\
+noniid\_alpha\_0p5 & FedNova & MLP\_LN & 929 & 7.559 ± 0.022 \\
+noniid\_alpha\_0p1 & FedNova & MLP\_LN & 929 & 7.877 ± 0.097 \\
+iid & FedAvg & ResMLP & 2945 & 8.024 ± 0.125 \\
+noniid\_alpha\_0p5 & FedAvg & ResMLP & 2945 & 7.751 ± 0.083 \\
+noniid\_alpha\_0p1 & FedAvg & ResMLP & 2945 & 7.981 ± 0.025 \\
+iid & FedProx & ResMLP & 2945 & 12.449 ± 0.137 \\
+noniid\_alpha\_0p5 & FedProx & ResMLP & 2945 & 12.373 ± 0.343 \\
+noniid\_alpha\_0p1 & FedProx & ResMLP & 2945 & 12.577 ± 0.222 \\
+iid & FedNova & ResMLP & 2945 & 7.986 ± 0.021 \\
+noniid\_alpha\_0p5 & FedNova & ResMLP & 2945 & 7.828 ± 0.062 \\
+noniid\_alpha\_0p1 & FedNova & ResMLP & 2945 & 8.103 ± 0.068 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

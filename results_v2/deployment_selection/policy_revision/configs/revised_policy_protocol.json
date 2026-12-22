@@ -1,0 +1,39 @@
+{
+  "analysis_version": "04.e.1-v2",
+  "analysis_type": "Post-hoc deployment policy analysis",
+  "approval_status": "PROVISIONAL — SUPERVISOR APPROVAL REQUIRED",
+  "approved": false,
+  "policy_a": "Reuse archived original 60/30/10 composite scores and ranks",
+  "policy_b": {
+    "feasibility": "Verified checkpoint, frozen inputs, finite quality, three seeds, CPU compatibility",
+    "primary_exploratory_latency_budget_ms": 1.0,
+    "latency_gate": "Maximum seed-specific P95 <= budget; all three checkpoints must satisfy it",
+    "clinical_recall_minimum": null,
+    "clinical_f1_minimum": null,
+    "stability_gate": "Three valid seeds required; SD/minimum reported, no invented clinical cutoff",
+    "ranking_columns": [
+      "monitoring_f1_mean",
+      "monitoring_recall_mean",
+      "monitoring_log_loss_mean",
+      "inference_latency_p95_ms_mean",
+      "train_runtime_seconds_mean",
+      "fixed_order"
+    ],
+    "ascending": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ],
+    "quality_ties": "Exact archived float64 values; no implicit practical-equivalence tolerance"
+  },
+  "policy_c": "Verify three-criterion Pareto membership; retain all nondominated candidates without a winner",
+  "checkpoint_seed_policy": 42,
+  "threshold": 0.5,
+  "fixed_configuration_order": "Historical Notebook 04 order",
+  "new_training_runs": 0,
+  "new_benchmark_calls": 0,
+  "new_statistical_tests": 0
+}

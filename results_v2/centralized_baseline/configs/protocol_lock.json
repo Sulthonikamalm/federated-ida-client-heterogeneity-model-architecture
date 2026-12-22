@@ -1,0 +1,103 @@
+{
+  "experiment_identity": "afbfd088e6ebcc91fa359491bb0d6cdda6b8d5011e50ed31205dd833d6b83354",
+  "created_utc": "2026-12-05T19:56:18.691280+00:00",
+  "status": "LOCKED_BEFORE_BASELINE_TRAINING",
+  "identity": {
+    "protocol": {
+      "schema_version": 1,
+      "method": "Centralized",
+      "models": [
+        "LR",
+        "MLP",
+        "MLP_LN",
+        "ResMLP"
+      ],
+      "seeds": [
+        42,
+        123,
+        456
+      ],
+      "blocks": 100,
+      "epochs_per_block": 2,
+      "epochs": 200,
+      "optimizer": "SGD",
+      "training_config": {
+        "learning_rate": 0.01,
+        "momentum": 0.0,
+        "weight_decay": 0.0,
+        "pos_weight": 17.0,
+        "batch_size": 32,
+        "local_epochs": 2,
+        "fedprox_mu": 0.01,
+        "threshold": 0.5
+      },
+      "drop_last": false,
+      "device": "cpu",
+      "dtype": "float32",
+      "torch_threads": 1,
+      "torch_interop_threads": 1,
+      "deterministic_algorithms": true,
+      "feature_order": [
+        "RIDAGEYR",
+        "RIAGENDR",
+        "LBXRBCSI",
+        "LBXMCVSI",
+        "LBXRDW",
+        "LBXWBCSI",
+        "LBXPLTSI",
+        "LBXMPSI"
+      ],
+      "training_n": 1260,
+      "training_ida": 70,
+      "monitoring_n": 140,
+      "monitoring_ida": 8,
+      "internal_n": 351,
+      "internal_ida": 20,
+      "steps_per_epoch": 40,
+      "steps_per_block": 80,
+      "steps_per_run": 8000,
+      "sample_presentations_per_run": 252000,
+      "initialization": "Original final-experiment model and initial_model_v1 seed derivation",
+      "minibatch": "Original minibatch_v1 derivation with scenario=centralized and client=pooled",
+      "optimizer_reset": "Fresh SGD for each two-epoch block",
+      "checkpoint_policy": "Final epoch 200, all twelve fixed runs",
+      "budget_match": "Equal epochs and sample presentations; optimizer step counts differ from FL",
+      "monitoring_policy": "Record every block; no early stopping, threshold search, or checkpoint selection",
+      "internal_policy": "Three Centralized ResMLP checkpoints compared with existing ResMLP/FedProx/IID",
+      "evaluation_status": "Descriptive post-review addition; internal test historically examined",
+      "aggregation_policy": "Mean and sample SD (ddof=1); report n_defined and missing-value reasons",
+      "comparison_direction": "FL minus Centralized, paired by architecture and training seed",
+      "inference_timing": "No new latency benchmark; runtime fields describe this execution environment"
+    },
+    "inputs": {
+      "data/processed/preprocessing/feature_contract.json": "700219d7f56e439633aa2491b6006ef84d765f4c232cce0787e7fa2e1b9db482",
+      "data/processed/preprocessing/frozen_pipeline.json": "96cf3679da7adbc732c09230ca353c87a2408ab92428845475b7dad1f406ce0c",
+      "data/processed/preprocessing/training.npz": "d4065331d6138fefde5424f4d82854f5eec90b6fddc9df395c94ad951d3e9953",
+      "data/processed/preprocessing/monitoring.npz": "229180495dfd7df12e24ae7f80d724c2f5871a7e9086ec94840bef95d34c000d",
+      "data/splits/splits.json": "6b8841902746741c08368ad2116ba20ccb5f1a4865983aa05f5034fc33475c83",
+      "data/splits/iid_clients.json": "9d1430d2af46cfd38e3dd3f57e59608a624adf525933600b543ab6c66c8f9018",
+      "data/splits/noniid_clients.json": "f3dd6947a547a2906354af77a6bc01135cac0b3794ce140134417b18c7ae055e",
+      "results/reports/preprocessing/preprocessing_manifest.json": "b46606735d46998d0e1c2380cb39121af7e62ae0d44269bb44603c20838bdf59",
+      "results_v2/metrics/training/round100_per_seed_v2.csv": "122dc5ff3a49ef4fe57be69717d7559fdc6f2370f0de8f35dbc7290e2036a572",
+      "results_v2/evaluation/metrics/test_metrics_per_seed_v2.csv": "5e9797a226b16d4407664663b4160194798667a50f505800ceec89421afdc3ab",
+      "results_v2/evaluation/selection/model_selection_v2.json": "4da683b5146a737e389923052e209b66be527848967969d0b2013d91e9258349",
+      "results_v2/evaluation/configs/evaluation_protocol_v2.json": "d6cb5de17ebb13695f251774f3020ab57467ef33c39196b47dbaebc68dc4fb77"
+    },
+    "sources": {
+      "results_v2/code/training_v2.py": "f769be5ca3323ee2f5dfa564aa309505902d197c7aaf6b835b44a4e0a366e699",
+      "results_v2/evaluation/code/evaluation_v2.py": "7a2e7465d1081fac0597bf234b90fcec5fee7c55909da0351678796e392cfaae",
+      "scripts/centralized_baseline.py": "e74658f85de79e85e0e9093733b19c8c1f301912ad2d1a36af53ae748e767ab2",
+      "tests/test_centralized_baseline.py": "04216ba4bf5fb091d654d18bed05ba4f5368f70699f3369948ec832d5e66c621"
+    },
+    "reference_fl_identity": "ef5aa5d7491fc34701e45d78f3f3fc727627afcf3aeea344621e558d8f833341",
+    "software": {
+      "torch": "2.7.1+cu118",
+      "numpy": "1.26.4",
+      "pandas": "2.2.0",
+      "scikit-learn": "1.4.0"
+    },
+    "python": "3.11.0",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python_executable": "C:\\Program Files\\Python311\\python.exe"
+  }
+}

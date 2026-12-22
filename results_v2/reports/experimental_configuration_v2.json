@@ -1,0 +1,118 @@
+{
+  "dataset": "NHANES 2017-2018; frozen cohort A",
+  "cohort_size": 1751,
+  "classes": {
+    "IDA": 98,
+    "non_IDA": 1653
+  },
+  "feature_count": 8,
+  "feature_order": [
+    "RIDAGEYR",
+    "RIAGENDR",
+    "LBXRBCSI",
+    "LBXMCVSI",
+    "LBXRDW",
+    "LBXWBCSI",
+    "LBXPLTSI",
+    "LBXMPSI"
+  ],
+  "split_sizes": {
+    "training": 1260,
+    "monitoring": 140,
+    "fixed_test_metadata_only": 351
+  },
+  "split_positives": {
+    "training": 70,
+    "monitoring": 8,
+    "fixed_test_metadata_only": 20
+  },
+  "parameter_counts": {
+    "LR": 9,
+    "MLP": 833,
+    "MLP_LN": 929,
+    "ResMLP": 2945
+  },
+  "total_runs": 108,
+  "environment": {
+    "python": "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+    "software": {
+      "torch": "2.7.1+cu118",
+      "numpy": "1.26.4",
+      "pandas": "2.2.0",
+      "scikit-learn": "1.4.0",
+      "nbformat": "5.10.4",
+      "nbclient": "0.10.2",
+      "psutil": "7.0.0"
+    },
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "",
+    "logical_cores": 16,
+    "physical_cores": 8,
+    "ram_bytes": 16541626368,
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "device": "cpu",
+    "deterministic_algorithms": true,
+    "verified_cpu_name": "AMD Ryzen 7 5800HS with Radeon Graphics",
+    "verified_cpu_name_receipt": "results_v2/reports/hardware_inventory_v2.json",
+    "hardware_metadata_note": "Added after execution because platform.processor/PROCESSOR_IDENTIFIER returned an empty string; no numerical training configuration changed."
+  },
+  "version": "federated-anemia-training-v2",
+  "models": [
+    "LR",
+    "MLP",
+    "MLP_LN",
+    "ResMLP"
+  ],
+  "algorithms": [
+    "FedAvg",
+    "FedProx",
+    "FedNova"
+  ],
+  "scenarios": {
+    "iid": null,
+    "noniid_alpha_0p5": 0.5,
+    "noniid_alpha_0p1": 0.1
+  },
+  "training_seeds": [
+    42,
+    123,
+    456
+  ],
+  "rounds": 100,
+  "local_epochs": 2,
+  "batch_size": 32,
+  "drop_last": false,
+  "optimizer": "SGD",
+  "learning_rate": 0.01,
+  "momentum": 0.0,
+  "weight_decay": 0.0,
+  "client_count": 3,
+  "participation": 1.0,
+  "pos_weight": 17.0,
+  "fedprox_mu": 0.01,
+  "threshold": 0.5,
+  "device": "cpu",
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "deterministic_algorithms": true,
+  "partition_seed": 42,
+  "minimum_client_size": 32,
+  "maximum_partition_attempts": 100,
+  "partition_acceptance": "Inherited V1 minimum-size-only rule, no seed retry or performance selection",
+  "loss": "BCEWithLogitsLoss(pos_weight=17), mean over batch examples",
+  "monitoring_loss": "Unweighted BCEWithLogitsLoss over all 140 participants",
+  "fednova": "tau_eff=sum(p_k*tau_k); w_next=w-tau_eff*sum(p_k*(w-w_k)/tau_k)",
+  "client_execution": "sequential; optimizer reset every client/round",
+  "checkpoint_policy": "final round 100 only; resume validates receipts, logs, state and predictions",
+  "undefined_metric_policy": "NaN with explicit reason for zero denominator; never fabricated",
+  "seed_policy": {
+    "partition": 42,
+    "initialization": "SHA256(domain=initial_model_v1, model, training_seed), independent of scenario/algorithm",
+    "minibatch": "SHA256(domain=minibatch_v1, seed, scenario, client, round, epoch), excludes model/algorithm",
+    "scope": "Python/NumPy/Torch seeded; independent local generators; no run-order dependence"
+  },
+  "test_history": "Fixed test opened in V1 before V2 design; exploratory extension, not independent confirmation",
+  "test_access": "PROHIBITED",
+  "selection": "No checkpoint/configuration selection in Notebook03; round100 for every run"
+}

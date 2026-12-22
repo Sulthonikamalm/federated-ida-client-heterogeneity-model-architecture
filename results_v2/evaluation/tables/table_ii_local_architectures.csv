@@ -1,0 +1,34 @@
+model,architecture,activation,normalization,residual_connection,number_of_parameters,loss_function
+LR,"LogisticRegression(
+  (linear): Linear(in_features=8, out_features=1, bias=True)
+)",none,none,False,9,"BCEWithLogitsLoss(pos_weight=17), mean over batch examples"
+MLP,"MLP(
+  (layers): Sequential(
+    (0): Linear(in_features=8, out_features=32, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=32, out_features=16, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=16, out_features=1, bias=True)
+  )
+)",ReLU,none,False,833,"BCEWithLogitsLoss(pos_weight=17), mean over batch examples"
+MLP_LN,"MLPLayerNorm(
+  (layers): Sequential(
+    (0): Linear(in_features=8, out_features=32, bias=True)
+    (1): LayerNorm((32,), eps=1e-05, elementwise_affine=True)
+    (2): ReLU()
+    (3): Linear(in_features=32, out_features=16, bias=True)
+    (4): LayerNorm((16,), eps=1e-05, elementwise_affine=True)
+    (5): ReLU()
+    (6): Linear(in_features=16, out_features=1, bias=True)
+  )
+)",ReLU,"LayerNorm(32),LayerNorm(16)",False,929,"BCEWithLogitsLoss(pos_weight=17), mean over batch examples"
+ResMLP,"ResidualMLP(
+  (input): Linear(in_features=8, out_features=32, bias=True)
+  (block): Sequential(
+    (0): Linear(in_features=32, out_features=32, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=32, out_features=32, bias=True)
+  )
+  (hidden): Linear(in_features=32, out_features=16, bias=True)
+  (output): Linear(in_features=16, out_features=1, bias=True)
+)",ReLU,none,True,2945,"BCEWithLogitsLoss(pos_weight=17), mean over batch examples"

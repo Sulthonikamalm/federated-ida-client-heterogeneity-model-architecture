@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{Local model architecture specifications. Parameter counts differ; comparisons do not isolate normalization or residual connections.}
+\label{tab:table_ii_local_architectures}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+model & architecture & activation & normalization & residual\_connection & number\_of\_parameters & loss\_function \\
+\midrule
+LR & LogisticRegression(   (linear): Linear(in\_features=8, out\_features=1, bias=True) ) & none & none & False & 9 & BCEWithLogitsLoss(pos\_weight=17), mean over batch examples \\
+MLP & MLP(   (layers): Sequential(     (0): Linear(in\_features=8, out\_features=32, bias=True)     (1): ReLU()     (2): Linear(in\_features=32, out\_features=16, bias=True)     (3): ReLU()     (4): Linear(in\_features=16, out\_features=1, bias=True)   ) ) & ReLU & none & False & 833 & BCEWithLogitsLoss(pos\_weight=17), mean over batch examples \\
+MLP\_LN & MLPLayerNorm(   (layers): Sequential(     (0): Linear(in\_features=8, out\_features=32, bias=True)     (1): LayerNorm((32,), eps=1e-05, elementwise\_affine=True)     (2): ReLU()     (3): Linear(in\_features=32, out\_features=16, bias=True)     (4): LayerNorm((16,), eps=1e-05, elementwise\_affine=True)     (5): ReLU()     (6): Linear(in\_features=16, out\_features=1, bias=True)   ) ) & ReLU & LayerNorm(32),LayerNorm(16) & False & 929 & BCEWithLogitsLoss(pos\_weight=17), mean over batch examples \\
+ResMLP & ResidualMLP(   (input): Linear(in\_features=8, out\_features=32, bias=True)   (block): Sequential(     (0): Linear(in\_features=32, out\_features=32, bias=True)     (1): ReLU()     (2): Linear(in\_features=32, out\_features=32, bias=True)   )   (hidden): Linear(in\_features=32, out\_features=16, bias=True)   (output): Linear(in\_features=16, out\_features=1, bias=True) ) & ReLU & none & True & 2945 & BCEWithLogitsLoss(pos\_weight=17), mean over batch examples \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

@@ -1,0 +1,50 @@
+{
+  "RIDAGEYR": {
+    "component": "DEMO",
+    "role": "predictor"
+  },
+  "RIAGENDR": {
+    "component": "DEMO",
+    "role": "predictor"
+  },
+  "LBXRBCSI": {
+    "component": "CBC",
+    "role": "predictor"
+  },
+  "LBXMCVSI": {
+    "component": "CBC",
+    "role": "predictor"
+  },
+  "LBXRDW": {
+    "component": "CBC",
+    "role": "predictor"
+  },
+  "LBXWBCSI": {
+    "component": "CBC",
+    "role": "predictor"
+  },
+  "LBXPLTSI": {
+    "component": "CBC",
+    "role": "predictor"
+  },
+  "LBXMPSI": {
+    "component": "CBC",
+    "role": "predictor"
+  },
+  "LBXHGB": {
+    "component": "CBC",
+    "role": "target"
+  },
+  "LBXFER": {
+    "component": "FERTIN",
+    "role": "target"
+  },
+  "LBDFERSI": {
+    "component": "FERTIN",
+    "role": "target"
+  },
+  "LBXHSCRP": {
+    "component": "HSCRP",
+    "role": "target"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": "cohort-feasibility-AA-v1",
+  "stage": "EDA_ONLY_PRE_FINALIZATION",
+  "candidates": {
+    "A": {"male_age_min": 20, "male_age_max": 44, "female_age_min": 20, "female_age_max": 44, "female_RIDEXPRG": 2},
+    "B": {"male_age_min": 20, "male_age_max": 59, "female_age_min": 20, "female_age_max": 44, "female_RIDEXPRG": 2},
+    "C": {"male_age_min": 20, "male_age_max": 59, "female_age_min": 20, "female_age_max": 59, "female_RIDEXPRG": 2, "requires_complete_nonpregnancy_ascertainment": true}
+  },
+  "label_definition_source": "configs/eda_protocol.json; unchanged thresholds and biomarker-validity rules",
+  "protected_baseline": "results/archive/eda_v2_before_cohort_sensitivity/protected_inputs.json",
+  "analysis_scope": "baseline training plus eligible additional participants outside ALL baseline splits",
+  "whole_cohort_counts": "eligibility audit; label totals use frozen baseline aggregate plus additional participants only",
+  "heldout_feature_or_label_exploration": false,
+  "create_new_split_or_partition": false,
+  "change_final_dataset": false,
+  "legacy_experiment_source_files": [],
+  "legacy_source_status": "not_available_confirmed_by_user",
+  "legacy_CRP_exclusion_claim": "user-reported only; unverified against original source",
+  "legacy_compatibility_status": "BLOCKED",
+  "legacy_required_artifacts": [
+    "original notebook/script constructing the old cohort and labels",
+    "old experiment configuration specifying CRP filtering, thresholds and feature order",
+    "old split/partition manifests and source dataset fingerprints, if available"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "04.e-v2",
+  "source": "Frozen V2 round-100 monitoring; 108 runs and 36 configurations",
+  "threshold": 0.5,
+  "positive_class": 1,
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "round": 100,
+  "training_runtime_scope": "Measured per-run runtime for 100 FL rounds. Timer dimulai setelah inisialisasi model dan hash state awal. Cakupan meliputi pelatihan klien berurutan, agregasi server, evaluasi monitoring, pencatatan per round, validasi riwayat, serialisasi checkpoint dan log, serta hashing keduanya. Setup notebook, penulisan receipt, dan validasi reload sesudah receipt berada di luar timer.",
+  "deployment_seed": 42,
+  "held_out_datasets_used": [],
+  "checkpoint_failure_policy": "BLOCKED if any candidate cannot be verified"
+}

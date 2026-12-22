@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Centralized monitoring performance after 200 epochs. Three-seed means and sample SDs.}\label{tab:centralized}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & P & R & F1 & Loss\\
+\midrule
+LR & $0.500\pm0.000$ & $1.000\pm0.000$ & $0.667\pm0.000$ & $0.148\pm0.001$\\
+MLP & $0.727\pm0.000$ & $1.000\pm0.000$ & $0.842\pm0.000$ & $0.086\pm0.006$\\
+MLP-LN & $0.742\pm0.052$ & $0.958\pm0.072$ & $0.836\pm0.056$ & $0.072\pm0.016$\\
+ResMLP & $0.800\pm0.000$ & $1.000\pm0.000$ & $0.889\pm0.000$ & $0.059\pm0.009$\\
+\bottomrule
+\end{tabular}
+\end{table}

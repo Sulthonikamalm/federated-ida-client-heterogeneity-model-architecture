@@ -1,0 +1,10 @@
+scenario,alpha,client,n,IDA,non_IDA,IDA_proportion,local_optimizer_steps,last_batch_size,zero_IDA,single_class
+iid,,1,420,23,397,0.05476190476190476,28,4,False,False
+iid,,2,420,23,397,0.05476190476190476,28,4,False,False
+iid,,3,420,24,396,0.05714285714285714,28,4,False,False
+noniid_alpha_0p5,0.5,1,249,51,198,0.20481927710843373,16,25,False,False
+noniid_alpha_0p5,0.5,2,856,14,842,0.016355140186915886,54,24,False,False
+noniid_alpha_0p5,0.5,3,155,5,150,0.03225806451612903,10,27,False,False
+noniid_alpha_0p1,0.1,1,68,68,0,1.0,6,4,False,True
+noniid_alpha_0p1,0.1,2,996,2,994,0.002008032128514056,64,4,False,False
+noniid_alpha_0p1,0.1,3,196,0,196,0.0,14,4,True,True

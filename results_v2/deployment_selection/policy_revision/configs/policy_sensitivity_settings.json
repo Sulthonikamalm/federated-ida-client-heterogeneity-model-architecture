@@ -1,0 +1,35 @@
+{
+  "analysis_version": "04.e.1-v2",
+  "exploratory_model_latency_budgets_ms": [
+    1.0,
+    5.0,
+    20.0
+  ],
+  "latency_statistics": [
+    "max_seed_median_ms",
+    "max_seed_p95_ms"
+  ],
+  "exploratory_recall_floors": [
+    null,
+    0.875,
+    1.0
+  ],
+  "recall_gate_options": [
+    "mean_across_seeds",
+    "every_seed"
+  ],
+  "absolute_f1_tolerances": [
+    0.01,
+    0.02,
+    0.05
+  ],
+  "tolerance_selection": "F1 >= global maximum minus tolerance, then feasibility, then latency ascending",
+  "tolerance_latency_preferences": [
+    "inference_latency_p95_ms_mean",
+    "inference_latency_median_ms_mean"
+  ],
+  "tolerance_ties": "Other latency statistic, runtime, F1 descending, then fixed order",
+  "filtered_composite_normalization": "Reuse full-36 normalization and archived scores after filtering",
+  "new_composite_weights": null,
+  "original_sensitivity_results": "Reuse all 04.e weight and stability records"
+}

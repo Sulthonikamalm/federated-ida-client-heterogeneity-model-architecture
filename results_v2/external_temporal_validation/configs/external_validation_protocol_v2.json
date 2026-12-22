@@ -1,0 +1,81 @@
+{
+  "protocol_version": "04.f-v2",
+  "analysis": "Exploratory external temporal validation on previously examined NHANES cohorts.",
+  "selection_authority": "Author-specified provisional configuration, frozen before this evaluation run.",
+  "configuration": {
+    "model": "ResMLP",
+    "algorithm": "FedProx",
+    "scenario": "iid",
+    "seed": 42,
+    "round": 100,
+    "fedprox_mu": 0.01
+  },
+  "threshold": 0.5,
+  "positive_class": 1,
+  "inference": "One deterministic batch per eligible external cohort; eval; inference_mode; CPU float32",
+  "eligibility": {
+    "age_inclusive": [
+      20,
+      44
+    ],
+    "sex_code": 2,
+    "pregnancy_code": 2,
+    "MEC_RIDSTATR": 2,
+    "label_validity": "Hb and ferritin finite > 0; CRP finite >= 0",
+    "predictor_validity": "All eight raw predictors finite; no outlier deletion or fitting"
+  },
+  "label": {
+    "anemia_female_hb_g_dl_below": 12,
+    "anemia_male_hb_g_dl_below": 13,
+    "inflammation_crp_mg_l_above": 5,
+    "ferritin_ug_l_below_no_inflammation": 15,
+    "ferritin_ug_l_below_inflammation": 70,
+    "label": "anemia AND iron deficiency",
+    "equality": "Hb=12 is nonanemic; CRP=5 uses 15; ferritin at applicable cutoff is nondeficient"
+  },
+  "uncertainty": {
+    "confidence": 0.95,
+    "proportions": "Wilson score",
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 420411,
+    "resampling": "Stratified participants within each outcome class",
+    "bootstrap_metrics": [
+      "f1",
+      "roc_auc",
+      "average_precision",
+      "mcc",
+      "brier",
+      "log_loss",
+      "balanced_accuracy"
+    ],
+    "interpretation": "Exploratory participant-level uncertainty intervals, not nationally representative survey-design intervals."
+  },
+  "calibration": "Five fixed equal-width probability bins; observed/expected event ratio; no refitting",
+  "error_near_threshold": "Absolute probability distance <= 0.05, fixed before outcome parsing",
+  "reference_population": "Frozen training participants only, with female subgroup; fixed test payload excluded",
+  "shift": "(external mean - frozen training mean) / frozen training population SD",
+  "new_training": false,
+  "model_updating": false,
+  "threshold_tuning": false,
+  "new_wilcoxon": false,
+  "website_development": false,
+  "supervisor_approval_claimed": false,
+  "survey_weighting": false,
+  "cycles": {
+    "2015_2016": {
+      "suffix": "I",
+      "period": "2015–2016",
+      "year": 2015,
+      "historical_n": 1060,
+      "historical_ida": 130
+    },
+    "2021_2023": {
+      "suffix": "L",
+      "period": "2021–2023",
+      "year": 2021,
+      "historical_n": 974,
+      "historical_ida": 92
+    }
+  },
+  "conference_scope_boundary": "The conference study concludes with exploratory external temporal validation. Website integration is reserved for subsequent undergraduate thesis work and is not claimed as a completed contribution in this paper."
+}

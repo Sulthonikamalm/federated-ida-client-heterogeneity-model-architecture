@@ -1,0 +1,60 @@
+{
+  "version": "federated-anemia-training-v2",
+  "models": [
+    "LR",
+    "MLP",
+    "MLP_LN",
+    "ResMLP"
+  ],
+  "algorithms": [
+    "FedAvg",
+    "FedProx",
+    "FedNova"
+  ],
+  "scenarios": {
+    "iid": null,
+    "noniid_alpha_0p5": 0.5,
+    "noniid_alpha_0p1": 0.1
+  },
+  "training_seeds": [
+    42,
+    123,
+    456
+  ],
+  "rounds": 100,
+  "local_epochs": 2,
+  "batch_size": 32,
+  "drop_last": false,
+  "optimizer": "SGD",
+  "learning_rate": 0.01,
+  "momentum": 0.0,
+  "weight_decay": 0.0,
+  "client_count": 3,
+  "participation": 1.0,
+  "pos_weight": 17.0,
+  "fedprox_mu": 0.01,
+  "threshold": 0.5,
+  "device": "cpu",
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "deterministic_algorithms": true,
+  "partition_seed": 42,
+  "minimum_client_size": 32,
+  "maximum_partition_attempts": 100,
+  "partition_acceptance": "Inherited V1 minimum-size-only rule, no seed retry or performance selection",
+  "loss": "BCEWithLogitsLoss(pos_weight=17), mean over batch examples",
+  "monitoring_loss": "Unweighted BCEWithLogitsLoss over all 140 participants",
+  "fednova": "tau_eff=sum(p_k*tau_k); w_next=w-tau_eff*sum(p_k*(w-w_k)/tau_k)",
+  "client_execution": "sequential; optimizer reset every client/round",
+  "checkpoint_policy": "final round 100 only; resume validates receipts, logs, state and predictions",
+  "undefined_metric_policy": "NaN with explicit reason for zero denominator; never fabricated",
+  "seed_policy": {
+    "partition": 42,
+    "initialization": "SHA256(domain=initial_model_v1, model, training_seed), independent of scenario/algorithm",
+    "minibatch": "SHA256(domain=minibatch_v1, seed, scenario, client, round, epoch), excludes model/algorithm",
+    "scope": "Python/NumPy/Torch seeded; independent local generators; no run-order dependence"
+  },
+  "test_history": "Fixed test opened in V1 before V2 design; exploratory extension, not independent confirmation",
+  "test_access": "PROHIBITED",
+  "selection": "No checkpoint/configuration selection in Notebook03; round100 for every run"
+}
